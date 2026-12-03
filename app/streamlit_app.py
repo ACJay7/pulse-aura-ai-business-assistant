@@ -1,4 +1,4 @@
-from pathlib import Path
+ï»¿from pathlib import Path
 import os
 import urllib.request
 import json
@@ -12,6 +12,8 @@ from app.core.ingestion import ingest_directory
 
 
 load_dotenv()
+
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DOCUMENTS_PATH = PROJECT_ROOT / "data" / "documents"
@@ -58,14 +60,24 @@ st.sidebar.title("Pulse Aura")
 st.sidebar.caption("AI Business Assistant")
 st.sidebar.subheader("System Status")
 
-health = check_qwen()
+if LLM_PROVIDER == "gemini":
+    if os.getenv("GEMINI_API_KEY", "").strip():
+        st.sidebar.success("Gemini selected â€” API key configured")
+        st.sidebar.caption("API connectivity is checked when you send a question.")
+    else:
+        st.sidebar.error("Gemini selected â€” API key is missing.")
 
-if health:
-    st.sidebar.success(
-        f"Qwen is online: {health.get('model', 'Unknown model')}"
-    )
+elif LLM_PROVIDER == "qwen":
+    health = check_qwen()
+    if health:
+        st.sidebar.success(
+            f"Qwen is online: {health.get('model', 'Unknown model')}"
+        )
+    else:
+        st.sidebar.error("Qwen server is offline.")
+
 else:
-    st.sidebar.error("Qwen server is offline.")
+    st.sidebar.error(f"Unsupported LLM provider: {LLM_PROVIDER}")
 
 st.sidebar.metric(
     "Knowledge Base Chunks",

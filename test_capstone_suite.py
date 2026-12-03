@@ -1,4 +1,4 @@
-﻿import pytest
+ï»¿import pytest
 
 from app.core.rag_engine import RAGEngine, FALLBACK
 
@@ -14,7 +14,7 @@ def test_direct_product_question(engine):
         []
     )
 
-    assert "22000" in result["answer"]
+    assert "22000" in result["answer"].replace(",", "")
     assert result["sources"] == ["demo_perfume_midnight.txt"]
 
 
@@ -41,7 +41,7 @@ def test_conversational_followup(engine):
 
     result = engine.ask("What about Fresh?", history)
 
-    assert "18000" in result["answer"]
+    assert "18000" in result["answer"].replace(",", "")
     assert result["sources"] == ["demo_perfume_fresh.txt"]
 
 

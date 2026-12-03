@@ -1,7 +1,7 @@
-import re
+﻿import re
 
 from app.core.vector_store import VectorStore
-from app.services.qwen_client import generate_answer
+from app.services.llm_client import generate_answer
 
 
 MAX_DISTANCE = 0.65
@@ -176,7 +176,7 @@ class RAGEngine:
         )
 
         answer_mentions_price = bool(
-            re.search(r"(?:NGN|₦)\s?[\d,]+", answer, re.IGNORECASE)
+            re.search(r"(?:NGN|â‚¦)\s?[\d,]+", answer, re.IGNORECASE)
         )
 
         has_disclaimer = bool(
