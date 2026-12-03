@@ -1,4 +1,4 @@
-ï»¿from pathlib import Path
+from pathlib import Path
 import os
 import urllib.request
 import json
@@ -12,6 +12,20 @@ from app.core.ingestion import ingest_directory
 
 
 load_dotenv()
+
+# Read credentials from Streamlit Cloud secrets when available.
+for secret_name in (
+    "LLM_PROVIDER",
+    "GEMINI_API_KEY",
+    "GEMINI_MODEL",
+    "QWEN_API_URL",
+    "QWEN_HEALTH_URL",
+):
+    try:
+        if secret_name in st.secrets and not os.getenv(secret_name):
+            os.environ[secret_name] = str(st.secrets[secret_name])
+    except Exception:
+        pass
 
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
 
