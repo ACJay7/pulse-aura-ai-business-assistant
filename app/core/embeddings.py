@@ -7,7 +7,7 @@ class EmbeddingService:
         print("Loading MiniLM embedding model...")
         self.model = SentenceTransformer(
             "sentence-transformers/all-MiniLM-L6-v2",
-            local_files_only=True
+            local_files_only=False
         )
         print("Embedding model ready.")
 
