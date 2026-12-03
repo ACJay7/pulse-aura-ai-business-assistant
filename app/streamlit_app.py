@@ -6,6 +6,12 @@ import json
 import streamlit as st
 from dotenv import load_dotenv
 
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from app.core.rag_engine import RAGEngine
 from app.core.document_processor import process_document
 from app.core.ingestion import ingest_directory
